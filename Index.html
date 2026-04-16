@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestige Realty — Luxury Real Estate</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #050510; color: #ffffff; overflow-x: hidden; }
+    h1,h2,h3,h4,h5,h6,.font-display { font-family: 'Playfair Display', serif; }
+
+    /* ── Glass Panel ── */
+    .glass {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .glass-strong {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(30px) saturate(1.6);
+      -webkit-backdrop-filter: blur(30px) saturate(1.6);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .glass-gold {
+      background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(212,175,55,0.02));
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(212,175,55,0.15);
+    }
+
+    /* ── Premium Shadows ── */
+    .shadow-premium {
+      box-shadow:
+        0 4px 6px rgba(0,0,0,0.3),
+        0 12px 24px rgba(0,0,0,0.2),
+        0 0 80px rgba(212,175,55,0.05);
+    }
+    .shadow-gold {
+      box-shadow:
+        0 4px 20px rgba(212,175,55,0.15),
+        0 0 60px rgba(212,175,55,0.05);
+    }
+    .shadow-gold-hover:hover {
+      box-shadow:
+        0 8px 40px rgba(212,175,55,0.25),
+        0 0 100px rgba(212,175,55,0.08);
+    }
+
+    /* ── Glass hover ── */
+    .glass-hover {
+      transition: all 0.5s cubic-bezier(0.23,1,0.32,1);
+    }
+    .glass-hover:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(212,175,55,0.25);
+      box-shadow:
+        0 8px 32px rgba(0,0,0,0.3),
+        0 0 60px rgba(212,175,55,0.08),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    /* ── 3D Building Animations (Apple / Samsung style) ── */
+    @keyframes slideInFromLeft3D {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(30deg) translateX(-200px) scale(0.8);
+        filter: blur(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) translateX(0) scale(1);
+        filter: blur(0px);
+      }
+    }
+    @keyframes slideInFromRight3D {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-30deg) translateX(200px) scale(0.8);
+        filter: blur(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) translateX(0) scale(1);
+        filter: blur(0px);
+      }
+    }
+    @keyframes slideInFromBottom3D {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateX(15deg) translateY(150px) scale(0.85);
+        filter: blur(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+        filter: blur(0px);
+      }
+    }
+    @keyframes heroBuilding1 {
+      0% {
+        opacity: 0;
+        transform: perspective(1000px) rotateY(-20deg) rotateX(5deg) translateX(300px) translateZ(-200px) scale(0.6);
+        filter: blur(15px);
+      }
+      60% {
+        opacity: 1;
+        filter: blur(2px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateX(0) translateZ(0) scale(1);
+        filter: blur(0px);
+      }
+    }
+    @keyframes heroBuilding2 {
+      0% {
+        opacity: 0;
+        transform: perspective(1000px) rotateY(20deg) rotateX(-5deg) translateX(-300px) translateZ(-200px) scale(0.6);
+        filter: blur(15px);
+      }
+      60% {
+        opacity: 1;
+        filter: blur(2px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateX(0) translateZ(0) scale(1);
+        filter: blur(0px);
+      }
+    }
+    @keyframes float3D {
+      0%, 100% { transform: perspective(800px) rotateY(-2deg) rotateX(2deg) translateY(0px); }
+      50% { transform: perspective(800px) rotateY(2deg) rotateX(-2deg) translateY(-15px); }
+    }
+    @keyframes float3DAlt {
+      0%, 100% { transform: perspective(800px) rotateY(2deg) rotateX(-1deg) translateY(0px); }
+      50% { transform: perspective(800px) rotateY(-2deg) rotateX(1deg) translateY(-12px); }
+    }
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(212,175,55,0.1), 0 0 60px rgba(212,175,55,0.03); }
+      50% { box-shadow: 0 0 40px rgba(212,175,55,0.2), 0 0 100px rgba(212,175,55,0.06); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes fadeInUp {
+      0% { opacity:0; transform: translateY(40px); filter: blur(5px); }
+      100% { opacity:1; transform: translateY(0); filter: blur(0); }
+    }
+    @keyframes rotateGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .anim-left  { animation: slideInFromLeft3D  1.2s cubic-bezier(0.23,1,0.32,1) both; }
+    .anim-right { animation: slideInFromRight3D 1.2s cubic-bezier(0.23,1,0.32,1) both; }
+    .anim-up    { animation: slideInFromBottom3D 1.2s cubic-bezier(0.23,1,0.32,1) both; }
+    .anim-float { animation: float3D 6s ease-in-out infinite; }
+    .anim-float-alt { animation: float3DAlt 7s ease-in-out infinite; }
+    .anim-hero-1 { animation: heroBuilding1 1.6s cubic-bezier(0.23,1,0.32,1) 0.3s both; }
+    .anim-hero-2 { animation: heroBuilding2 1.6s cubic-bezier(0.23,1,0.32,1) 0.6s both; }
+
+    /* hidden state for scroll triggers */
+    .reveal-hidden {
+      opacity: 0;
+      transform: translateY(60px) scale(0.95);
+      filter: blur(8px);
+      transition: all 1s cubic-bezier(0.23,1,0.32,1);
+    }
+    .reveal-hidden.from-left {
+      transform: perspective(1200px) rotateY(15deg) translateX(-150px) scale(0.9);
+    }
+    .reveal-hidden.from-right {
+      transform: perspective(1200px) rotateY(-15deg) translateX(150px) scale(0.9);
+    }
+    .reveal-hidden.from-bottom {
+      transform: perspective(1200px) rotateX(10deg) translateY(120px) scale(0.9);
+    }
+    .reveal-hidden.revealed {
+      opacity: 1;
+      transform: perspective(1200px) rotateY(0) rotateX(0) translateX(0) translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* ── 3D SVG Buildings ── */
+    .building-3d {
+      perspective: 800px;
+      transform-style: preserve-3d;
+    }
+    .building-3d svg {
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5)) drop-shadow(0 0 60px rgba(212,175,55,0.1));
+      transition: transform 0.6s cubic-bezier(0.23,1,0.32,1);
+    }
+    .building-3d:hover svg {
+      transform: rotateY(5deg) rotateX(-3deg) scale(1.05);
+    }
+
+    /* ── Gold Gradient Text ── */
+    .gold-text {
+      background: linear-gradient(135deg, #d4af37, #f5d680, #d4af37, #b8962e);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* ── Gold Button ── */
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #f0c94b, #d4af37);
+      background-size: 200% auto;
+      color: #0a0a1a;
+      font-weight: 700;
+      border: none;
+      transition: all 0.4s cubic-bezier(0.23,1,0.32,1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, #d4af37, #f5d680, #d4af37);
+      border-radius: inherit;
+      z-index: -1;
+      filter: blur(15px);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .btn-gold:hover {
+      background-position: right center;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 40px rgba(212,175,55,0.35);
+    }
+    .btn-gold:hover::before { opacity: 1; }
+
+    /* ── Outline Button ── */
+    .btn-outline {
+      border: 1px solid rgba(212,175,55,0.5);
+      color: #d4af37;
+      background: transparent;
+      backdrop-filter: blur(10px);
+      transition: all 0.4s cubic-bezier(0.23,1,0.32,1);
+    }
+    .btn-outline:hover {
+      background: rgba(212,175,55,0.1);
+      border-color: #d4af37;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212,175,55,0.15);
+    }
+
+    /* ── Property Card 3D ── */
+    .property-card-3d {
+      perspective: 1000px;
+      transform-style: preserve-3d;
+    }
+    .property-card-3d .card-inner {
+      transition: transform 0.6s cubic-bezier(0.23,1,0.32,1);
+      transform-style: preserve-3d;
+    }
+    .property-card-3d:hover .card-inner {
+      transform: rotateY(-3deg) rotateX(2deg) scale(1.02);
+      box-shadow:
+        0 25px 60px rgba(0,0,0,0.4),
+        0 0 80px rgba(212,175,55,0.08);
+    }
+
+    /* ── Section Divider ── */
+    .section-glow {
+      position: relative;
+    }
+    .section-glow::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 200px; height: 1px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a1a; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #d4af37, #b8962e); border-radius: 4px; }
+
+    /* ── Navbar scroll ── */
+    .nav-scrolled {
+      background: rgba(10,10,26,0.85) !important;
+      backdrop-filter: blur(30px) !important;
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+    }
+
+    /* ── Hero BG ── */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(212,175,55,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(100,80,200,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.03) 0%, transparent 40%),
+        linear-gradient(180deg, #050510, #0a0a1a);
+    }
+
+    /* ── 3D Property SVG illustrations ── */
+    .prop-svg-shadow {
+      filter: drop-shadow(0 30px 50px rgba(0,0,0,0.6)) drop-shadow(0 0 80px rgba(212,175,55,0.08));
+    }
+
+    /* ── Testimonial glass card ── */
+    .testimonial-glass {
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.5s cubic-bezier(0.23,1,0.32,1);
+    }
+    .testimonial-glass:hover {
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
+      border-color: rgba(212,175,55,0.2);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 60px rgba(212,175,55,0.06);
+    }
+
+    /* mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* ── Stars ── */
+    .star-gold { color: #d4af37; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#d4af37] to-[#b8962e] flex items-center justify-center shadow-gold transition-transform duration-300 group-hover:scale-110">
+          <i class="fas fa-building text-[#0a0a1a] text-lg"></i>
+        </div>
+        <span class="font-display text-xl font-bold text-white tracking-wide">Prestige<span class="gold-text"> Realty</span></span>
+      </a>
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="text-gray-300 hover:text-[#d4af37] transition-colors duration-300 text-sm font-medium tracking-wide">About</a>
+        <a href="#services" class="text-gray-300 hover:text-[#d4af37] transition-colors duration-300 text-sm font-medium tracking-wide">Services</a>
+        <a href="#properties" class="text-gray-300 hover:text-[#d4af37] transition-colors duration-300 text-sm font-medium tracking-wide">Properties</a>
+        <a href="#testimonials" class="text-gray-300 hover:text-[#d4af37] transition-colors duration-300 text-sm font-medium tracking-wide">Testimonials</a>
+        <a href="#contact" class="btn-gold px-6 py-2.5 rounded-full text-sm font-semibold">Get Free Quote</a>
+      </div>
+      <!-- Mobile Hamburger -->
+      <button id="menuBtn" class="md:hidden text-white text-2xl focus:outline-none">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-72 h-full z-[60] bg-[#0a0a1a]/95 backdrop-blur-2xl border-l border-white/5 p-8 flex flex-col gap-6">
+    <button id="closeMenu" class="self-end text-white text-2xl mb-6 hover:text-[#d4af37] transition-colors"><i class="fas fa-times"></i></button>
+    <a href="#about" class="text-gray-200 text-lg hover:text-[#d4af37] transition-colors mobile-link">About</a>
+    <a href="#services" class="text-gray-200 text-lg hover:text-[#d4af37] transition-colors mobile-link">Services</a>
+    <a href="#properties" class="text-gray-200 text-lg hover:text-[#d4af37] transition-colors mobile-link">Properties</a>
+    <a href="#testimonials" class="text-gray-200 text-lg hover:text-[#d4af37] transition-colors mobile-link">Testimonials</a>
+    <a href="#contact" class="btn-gold px-6 py-3 rounded-full text-center mt-4 mobile-link">Get Free Quote</a>
+  </div>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero-bg min-h-screen flex items-center relative overflow-hidden pt-20">
+    <!-- Decorative orbs -->
+    <div class="absolute top-20 left-10 w-[500px] h-[500px] rounded-full bg-[#d4af37]/[0.03] blur-[100px]"></div>
+    <div class="absolute bottom-20 right-10 w-[400px] h-[400px] rounded-full bg-purple-900/10 blur-[100px]"></div>
+
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center w-full relative z-10">
+      <!-- Left: Text -->
+      <div>
+        <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6" style="animation: fadeInUp 0.8s ease both;">
+          <span class="w-2 h-2 rounded-full bg-[#d4af37] animate-pulse"></span>
+          <span class="text-[#d4af37] text-xs font-semibold tracking-widest uppercase">Luxury Real Estate Redefined</span>
+        </div>
+        <h1 class="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6" style="animation: fadeInUp 1s ease 0.2s both;">
+          Find Your<br>
+          <span class="gold-text">Dream Home</span><br>
+          Today
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl max-w-lg mb-10 leading-relaxed" style="animation: fadeInUp 1s ease 0.4s both;">
+          Premium properties curated for discerning buyers. From penthouse suites to sprawling estates — your perfect address awaits.
+        </p>
+        <div class="flex flex-wrap gap-4" style="animation: fadeInUp 1s ease 0.6s both;">
+          <a href="#contact" class="btn-gold px-8 py-4 rounded-full text-base font-bold inline-flex items-center gap-2">
+            Get a Free Quote <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#properties" class="btn-outline px-8 py-4 rounded-full text-base font-semibold inline-flex items-center gap-2">
+            <i class="fas fa-play text-xs"></i> View Properties
+          </a>
+        </div>
+        <!-- Mini Stats -->
+        <div class="flex gap-8 mt-12" style="animation: fadeInUp 1s ease 0.8s both;">
+          <div>
+            <div class="text-3xl font-bold text-white">15<span class="gold-text">+</span></div>
+            <div class="text-gray-500 text-sm">Years Experience</div>
+          </div>
+          <div class="w-px bg-white/10"></div>
+          <div>
+            <div class="text-3xl font-bold text-white">2.5<span class="gold-text">K</span></div>
+            <div class="text-gray-500 text-sm">Properties Sold</div>
+          </div>
+          <div class="w-px bg-white/10"></div>
+          <div>
+            <div class="text-3xl font-bold text-white">98<span class="gold-text">%</span></div>
+            <div class="text-gray-500 text-sm">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 3D Building Illustrations -->
+      <div class="relative hidden lg:flex justify-center items-center min-h-[550px]">
+        <!-- Back building (left) -->
+        <div class="absolute left-0 bottom-10 anim-hero-1 anim-float building-3d" style="animation-delay: 0.3s, 0s;">
+          <svg width="180" height="320" viewBox="0 0 180 320" class="prop-svg-shadow">
+            <defs>
+              <linearGradient id="b1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a1a3e"/><stop offset="100%" stop-color="#0d0d25"/></linearGradient>
+              <linearGradient id="b1win" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4af37" stop-opacity="0.6"/><stop offset="100%" stop-color="#d4af37" stop-opacity="0.15"/></linearGradient>
+            </defs>
+            <rect x="20" y="60" width="140" height="260" rx="4" fill="url(#b1a)" stroke="#d4af37" stroke-opacity="0.15"/>
+            <rect x="40" y="80" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="78" y="80" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="116" y="80" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="40" y="120" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="78" y="120" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="116" y="120" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="40" y="160" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="78" y="160" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="116" y="160" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="40" y="200" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="78" y="200" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="116" y="200" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="40" y="240" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="78" y="240" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="116" y="240" width="24" height="20" rx="2" fill="url(#b1win)"/>
+            <rect x="70" y="280" width="40" height="40" rx="2" fill="#0a0a20" stroke="#d4af37" stroke-opacity="0.2"/>
+            <polygon points="90,20 70,60 110,60" fill="#1a1a3e" stroke="#d4af37" stroke-opacity="0.2"/>
+          </svg>
+        </div>
+        <!-- Front building (right) — main tower -->
+        <div class="absolute right-5 bottom-0 anim-hero-2 anim-float-alt building-3d z-10" style="animation-delay: 0.6s, 1s;">
+          <svg width="220" height="400" viewBox="0 0 220 400" class="prop-svg-shadow">
+            <defs>
+              <linearGradient id="b2a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1e45"/><stop offset="100%" stop-color="#10102a"/></linearGradient>
+              <linearGradient id="b2win" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4af37" stop-opacity="0.7"/><stop offset="100%" stop-color="#d4af37" stop-opacity="0.2"/></linearGradient>
+              <linearGradient id="goldCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4af37"/><stop offset="100%" stop-color="#b8962e"/></linearGradient>
+            </defs>
+            <rect x="10" y="80" width="200" height="320" rx="6" fill="url(#b2a)" stroke="#d4af37" stroke-opacity="0.12"/>
+            <rect x="10" y="80" width="200" height="6" rx="3" fill="url(#goldCap)"/>
+            <rect x="35" y="105" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="80" y="105" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="155" y="105" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="35" y="150" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="80" y="150" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="155" y="150" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="35" y="195" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="80" y="195" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="155" y="195" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="35" y="240" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="80" y="240" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="155" y="240" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="35" y="285" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="80" y="285" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="155" y="285" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="35" y="330" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="80" y="330" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="155" y="330" width="30" height="22" rx="2" fill="url(#b2win)"/>
+            <rect x="80" y="360" width="60" height="40" rx="2" fill="#0a0a20" stroke="#d4af37" stroke-opacity="0.15"/>
+            <rect x="60" y="40" width="100" height="40" rx="4" fill="#1a1a3e" stroke="#d4af37" stroke-opacity="0.15"/>
+            <rect x="60" y="40" width="100" height="4" rx="2" fill="url(#goldCap)"/>
+          </svg>
+        </div>
+        <!-- Floating gold ring -->
+        <div class="absolute top-10 right-20 w-20 h-20 rounded-full border border-[#d4af37]/20 z-20" style="animation: float3D 8s ease-in-out infinite, rotateGlow 12s linear infinite; box-shadow: 0 0 30px rgba(212,175,55,0.08);"></div>
+        <div class="absolute bottom-32 left-10 w-12 h-12 rounded-full border border-[#d4af37]/10 z-20" style="animation: float3DAlt 6s ease-in-out infinite 1s;"></div>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+      <span class="text-gray-500 text-xs tracking-widest uppercase">Scroll</span>
+      <i class="fas fa-chevron-down text-[#d4af37] text-sm"></i>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ ABOUT / WHY CHOOSE US ═══════════════════ -->
+  <section id="about" class="py-24 md:py-32 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#d4af37]/[0.02] rounded-full blur-[120px]"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left: 3D House SVG -->
+        <div class="relative reveal-hidden from-left">
+          <div class="building-3d">
+            <svg viewBox="0 0 500 400" class="w-full max-w-lg mx-auto prop-svg-shadow anim-float">
+              <defs>
+                <linearGradient id="houseBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a1a40"/><stop offset="100%" stop-color="#12122e"/></linearGradient>
+                <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4af37"/><stop offset="100%" stop-color="#b8962e"/></linearGradient>
+                <linearGradient id="winGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4af37" stop-opacity="0.8"/><stop offset="100%" stop-color="#f5d680" stop-opacity="0.3"/></linearGradient>
+                <linearGradient id="ground" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="transparent"/><stop offset="50%" stop-color="#d4af37" stop-opacity="0.08"/><stop offset="100%" stop-color="transparent"/></linearGradient>
+              </defs>
+              <!-- Ground -->
+              <ellipse cx="250" cy="370" rx="220" ry="20" fill="url(#ground)"/>
+              <!-- House body -->
+              <rect x="100" y="170" width="300" height="200" rx="6" fill="url(#houseBody)" stroke="#d4af37" stroke-opacity="0.1"/>
+              <!-- Roof -->
+              <polygon points="250,60 60,170 440,170" fill="url(#roof)" opacity="0.9"/>
+              <line x1="250" y1="60" x2="250" y2="80" stroke="#f5d680" stroke-width="3"/>
+              <!-- Door -->
+              <rect x="210" y="280" width="80" height="90" rx="4" fill="#0a0a1f" stroke="#d4af37" stroke-opacity="0.2"/>
+              <circle cx="278" cy="330" r="4" fill="#d4af37" opacity="0.6"/>
+              <!-- Windows -->
+              <rect x="130" y="200" width="50" height="40" rx="3" fill="url(#winGlow)"/>
+              <rect x="320" y="200" width="50" height="40" rx="3" fill="url(#winGlow)"/>
+              <rect x="130" y="270" width="50" height="40" rx="3" fill="url(#winGlow)"/>
+              <rect x="320" y="270" width="50" height="40" rx="3" fill="url(#winGlow)"/>
+              <!-- Garage -->
+              <rect x="140" y="310" width="100" height="60" rx="4" fill="#0d0d28" stroke="#d4af37" stroke-opacity="0.1"/>
+              <line x1="140" y1="340" x2="240" y2="340" stroke="#d4af37" stroke-opacity="0.1"/>
+              <!-- Trees -->
+              <circle cx="60" cy="300" r="30" fill="#0d2a1a" opacity="0.6"/>
+              <rect x="57" y="300" width="6" height="40" fill="#1a1a3e"/>
+              <circle cx="440" cy="310" r="25" fill="#0d2a1a" opacity="0.5"/>
+              <rect x="437" y="310" width="6" height="35" fill="#1a1a3e"/>
+            </svg>
+          </div>
+          <!-- Experience badge -->
+          <div class="absolute -bottom-4 -right-4 md:bottom-8 md:right-0 glass-gold rounded-2xl p-5 shadow-gold" style="animation: float3DAlt 5s ease-in-out infinite;">
+            <div class="text-3xl font-bold gold-text font-display">15+</div>
+            <div class="text-gray-300 text-sm font-medium">Years of<br>Excellence</div>
+          </div>
+        </div>
+        <!-- Right: Content -->
+        <div>
+          <div class="inline-flex items-center gap-2 mb-4">
+            <div class="w-8 h-px bg-[#d4af37]"></div>
+            <span class="text-[#d4af37] text-sm font-semibold tracking-widest uppercase">Why Choose Us</span>
+          </div>
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6 leading-tight reveal-hidden from-right">
+            We Make Finding Your <span class="gold-text">Dream Property</span> Effortless
+          </h2>
+          <p class="text-gray-400 text-lg leading-relaxed mb-10 reveal-hidden from-right" style="transition-delay: 0.1s;">
+            With over 15 years of expertise in luxury real estate, Prestige Realty has helped thousands of families find their perfect home. Our commitment to excellence and personalized service sets us apart.
+          </p>
+          <div class="space-y-6">
+            <!-- Feature 1 -->
+            <div class="flex gap-5 reveal-hidden from-right" style="transition-delay: 0.2s;">
+              <div class="flex-shrink-0 w-14 h-14 glass-gold rounded-xl flex items-center justify-center shadow-gold">
+                <i class="fas fa-shield-halved text-[#d4af37] text-xl"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold text-lg mb-1">Trusted & Transparent</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Every transaction is handled with complete honesty and full disclosure. No hidden fees, no surprises.</p>
+              </div>
+            </div>
+            <!-- Feature 2 -->
+            <div class="flex gap-5 reveal-hidden from-right" style="transition-delay: 0.3s;">
+              <div class="flex-shrink-0 w-14 h-14 glass-gold rounded-xl flex items-center justify-center shadow-gold">
+                <i class="fas fa-handshake text-[#d4af37] text-xl"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold text-lg mb-1">Personalized Service</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">We take time to understand your lifestyle and needs, curating properties that truly match your vision.</p>
+              </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="flex gap-5 reveal-hidden from-right" style="transition-delay: 0.4s;">
+              <div class="flex-shrink-0 w-14 h-14 glass-gold rounded-xl flex items-center justify-center shadow-gold">
+                <i class="fas fa-chart-line text-[#d4af37] text-xl"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold text-lg mb-1">Market Expertise</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Our deep market knowledge ensures you get the best value — whether buying, selling, or investing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SERVICES ═══════════════════ -->
+  <section id="services" class="py-24 md:py-32 relative section-glow">
+    <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-purple-900/[0.03] rounded-full blur-[120px]"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <!-- Heading -->
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 mb-4 reveal-hidden">
+          <div class="w-8 h-px bg-[#d4af37]"></div>
+          <span class="text-[#d4af37] text-sm font-semibold tracking-widest uppercase">Our Services</span>
+          <div class="w-8 h-px bg-[#d4af37]"></div>
+        </div>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 reveal-hidden">
+          Premium <span class="gold-text">Offerings</span>
+        </h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto reveal-hidden">Comprehensive real estate solutions designed for the modern buyer, seller, and investor.</p>
+      </div>
+      <!-- Cards Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Service 1 -->
+        <div class="glass glass-hover rounded-2xl p-8 shadow-premium reveal-hidden from-bottom" style="transition-delay:0s;">
+          <div class="w-16 h-16 glass-gold rounded-2xl flex items-center justify-center mb-6 shadow-gold" style="animation: gentlePulse 3s ease-in-out infinite;">
+            <i class="fas fa-home text-[#d4af37] text-2xl"></i>
+          </div>
+          <h3 class="text-white font-display text-xl font-bold mb-3">Residential Sales</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Find your dream home from our curated collection of luxury apartments, villas, and townhouses in prime locations.</p>
+        </div>
+        <!-- Service 2 -->
+        <div class="glass glass-hover rounded-2xl p-8 shadow-premium reveal-hidden from-bottom" style="transition-delay:0.1s;">
+          <div class="w-16 h-16 glass-gold rounded-2xl flex items-center justify-center mb-6 shadow-gold" style="animation: gentlePulse 3s ease-in-out infinite 0.5s;">
+            <i class="fas fa-city text-[#d4af37] text-2xl"></i>
+          </div>
+          <h3 class="text-white font-display text-xl font-bold mb-3">Commercial Leasing</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Premium office spaces, retail outlets, and commercial properties tailored for growing businesses and corporations.</p>
+        </div>
+        <!-- Service 3 -->
+        <div class="glass glass-hover rounded-2xl p-8 shadow-premium reveal-hidden from-bottom" style="transition-delay:0.2s;">
+          <div class="w-16 h-16 glass-gold rounded-2xl flex items-center justify-center mb-6 shadow-gold" style="animation: gentlePulse 3s ease-in-out infinite 1s;">
+            <i class="fas fa-key text-[#d4af37] text-2xl"></i>
+          </div>
+          <h3 class="text-white font-display text-xl font-bold mb-3">Rental Properties</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Short-term and long-term rental options with flexible terms, managed by our dedicated property team.</p>
+        </div>
+        <!-- Service 4 -->
+        <div class="glass glass-hover rounded-2xl p-8 shadow-premium reveal-hidden from-bottom" style="transition-delay:0.3s;">
+          <div class="w-16 h-16 glass-gold rounded-2xl flex items-center justify-center mb-6 shadow-gold" style="animation: gentlePulse 3s ease-in-out infinite 1.5s;">
+            <i class="fas fa-calculator text-[#d4af37] text-2xl"></i>
+          </div>
+          <h3 class="text-white font-display text-xl font-bold mb-3">Property Valuation</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Accurate, data-driven property appraisals by certified experts to help you make informed decisions.</p>
+        </div>
+        <!-- Service 5 -->
+        <div class="glass glass-hover rounded-2xl p-8 shadow-premium reveal-hidden from-bottom" style="transition-delay:0.4s;">
+          <div class="w-16 h-16 glass-gold rounded-2xl flex items-center justify-center mb-6 shadow-gold" style="animation: gentlePulse 3s ease-in-out infinite 2s;">
+            <i class="fas fa-file-contract text-[#d4af37] text-2xl"></i>
+          </div>
+          <h3 class="text-white font-display text-xl font-bold mb-3">Legal Assistance</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">End-to-end legal support for documentation, registration, and compliance for hassle-free transactions.</p>
+        </div>
+        <!-- Service 6 -->
+        <div class="glass glass-hover rounded-2xl p-8 shadow-premium reveal-hidden from-bottom" style="transition-delay:0.5s;">
+          <div class="w-16 h-16 glass-gold rounded-2xl flex items-center justify-center mb-6 shadow-gold" style="animation: gentlePulse 3s ease-in-out infinite 2.5s;">
+            <i class="fas fa-coins text-[#d4af37] text-2xl"></i>
+          </div>
+          <h3 class="text-white font-display text-xl font-bold mb-3">Investment Advisory</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Strategic real estate investment guidance backed by market research to maximize your ROI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FEATURED PROPERTIES (3D) ═══════════════════ -->
+  <section id="properties" class="py-24 md:py-32 relative overflow-hidden">
+    <div class="absolute top-40 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#d4af37]/[0.02] rounded-full blur-[150px]"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 mb-4 reveal-hidden">
+          <div class="w-8 h-px bg-[#d4af37]"></div>
+          <span class="text-[#d4af37] text-sm font-semibold tracking-widest uppercase">Featured Properties</span>
+          <div class="w-8 h-px bg-[#d4af37]"></div>
+        </div>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 reveal-hidden">
+          Handpicked <span class="gold-text">Listings</span>
+        </h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto reveal-hidden">Explore our exclusive selection of properties available for immediate purchase or rent.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Property 1 — Modern Villa -->
+        <div class="property-card-3d reveal-hidden from-left" style="transition-delay:0s;">
+          <div class="card-inner glass rounded-2xl overflow-hidden shadow-premium">
+            <div class="relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80" alt="Modern Villa" class="w-full h-56 object-cover transition-transform duration-700 hover:scale-110">
+              <div class="absolute top-4 left-4 bg-[#d4af37] text-[#0a0a1a] text-xs font-bold px-3 py-1 rounded-full">FOR SALE</div>
+              <div class="absolute top-4 right-4 glass rounded-full w-9 h-9 flex items-center justify-center cursor-pointer hover:bg-red-500/20 transition-colors">
+                <i class="far fa-heart text-white text-sm"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-white font-display text-lg font-bold mb-1">Sunset Villa</h3>
+              <p class="text-gray-500 text-sm mb-3"><i class="fas fa-map-marker-alt text-[#d4af37] mr-1"></i> Beverly Hills, CA</p>
+              <div class="flex gap-4 text-gray-400 text-xs mb-4">
+                <span><i class="fas fa-bed mr-1 text-[#d4af37]"></i> 5 Beds</span>
+                <span><i class="fas fa-bath mr-1 text-[#d4af37]"></i> 4 Baths</span>
+                <span><i class="fas fa-vector-square mr-1 text-[#d4af37]"></i> 4,200 sqft</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="gold-text font-display text-2xl font-bold">$2.8M</span>
+                <a href="#" class="text-[#d4af37] text-sm font-semibold hover:underline">View Details →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Property 2 — Penthouse -->
+        <div class="property-card-3d reveal-hidden from-bottom" style="transition-delay:0.15s;">
+          <div class="card-inner glass rounded-2xl overflow-hidden shadow-premium">
+            <div class="relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80" alt="Luxury Penthouse" class="w-full h-56 object-cover transition-transform duration-700 hover:scale-110">
+              <div class="absolute top-4 left-4 bg-[#d4af37] text-[#0a0a1a] text-xs font-bold px-3 py-1 rounded-full">FOR RENT</div>
+              <div class="absolute top-4 right-4 glass rounded-full w-9 h-9 flex items-center justify-center cursor-pointer hover:bg-red-500/20 transition-colors">
+                <i class="far fa-heart text-white text-sm"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-white font-display text-lg font-bold mb-1">Skyline Penthouse</h3>
+              <p class="text-gray-500 text-sm mb-3"><i class="fas fa-map-marker-alt text-[#d4af37] mr-1"></i> Manhattan, NY</p>
+              <div class="flex gap-4 text-gray-400 text-xs mb-4">
+                <span><i class="fas fa-bed mr-1 text-[#d4af37]"></i> 3 Beds</span>
+                <span><i class="fas fa-bath mr-1 text-[#d4af37]"></i> 2 Baths</span>
+                <span><i class="fas fa-vector-square mr-1 text-[#d4af37]"></i> 2,100 sqft</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="gold-text font-display text-2xl font-bold">$8.5K<span class="text-sm text-gray-500 font-normal">/mo</span></span>
+                <a href="#" class="text-[#d4af37] text-sm font-semibold hover:underline">View Details →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Property 3 — Plot -->
+        <div class="property-card-3d reveal-hidden from-right" style="transition-delay:0.3s;">
+          <div class="card-inner glass rounded-2xl overflow-hidden shadow-premium">
+            <div class="relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80" alt="Premium Plot" class="w-full h-56 object-cover transition-transform duration-700 hover:scale-110">
+              <div class="absolute top-4 left-4 bg-[#d4af37] text-[#0a0a1a] text-xs font-bold px-3 py-1 rounded-full">PLOT</div>
+              <div class="absolute top-4 right-4 glass rounded-full w-9 h-9 flex items-center justify-center cursor-pointer hover:bg-red-500/20 transition-colors">
+                <i class="far fa-heart text-white text-sm"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-white font-display text-lg font-bold mb-1">Greenview Estate Plot</h3>
+              <p class="text-gray-500 text-sm mb-3"><i class="fas fa-map-marker-alt text-[#d4af37] mr-1"></i> Malibu, CA</p>
+              <div class="flex gap-4 text-gray-400 text-xs mb-4">
+                <span><i class="fas fa-ruler-combined mr-1 text-[#d4af37]"></i> 1.5 Acres</span>
+                <span><i class="fas fa-tree mr-1 text-[#d4af37]"></i> Garden</span>
+                <span><i class="fas fa-road mr-1 text-[#d4af37]"></i> Road Access</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="gold-text font-display text-2xl font-bold">$1.2M</span>
+                <a href="#" class="text-[#d4af37] text-sm font-semibold hover:underline">View Details →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 3D PRODUCT SHOWCASE — Plot / Building ═══════════════════ -->
+  <section class="py-24 md:py-32 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left content -->
+        <div class="order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 mb-4 reveal-hidden">
+            <div class="w-8 h-px bg-[#d4af37]"></div>
+            <span class="text-[#d4af37] text-sm font-semibold tracking-widest uppercase">Premium Plots</span>
+          </div>
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6 leading-tight reveal-hidden">
+            Own a Piece of <span class="gold-text">Prime Land</span>
+          </h2>
+          <p class="text-gray-400 text-lg leading-relaxed mb-8 reveal-hidden">
+            Invest in strategically located plots with immense growth potential. Our land advisory team helps you identify the perfect plot for residential or commercial development.
+          </p>
+          <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="glass-gold rounded-xl p-4 text-center reveal-hidden" style="transition-delay:0.1s;">
+              <div class="text-2xl font-bold gold-text font-display">500+</div>
+              <div class="text-gray-400 text-sm">Plots Available</div>
+            </div>
+            <div class="glass-gold rounded-xl p-4 text-center reveal-hidden" style="transition-delay:0.2s;">
+              <div class="text-2xl font-bold gold-text font-display">12</div>
+              <div class="text-gray-400 text-sm">Prime Locations</div>
+            </div>
+            <div class="glass-gold rounded-xl p-4 text-center reveal-hidden" style="transition-delay:0.3s;">
+              <div class="text-2xl font-bold gold-text font-display">100%</div>
+              <div class="text-gray-400 text-sm">Clear Titles</div>
+            </div>
+            <div class="glass-gold rounded-xl p-4 text-center reveal-hidden" style="transition-delay:0.4s;">
+              <div class="text-2xl font-bold gold-text font-display">25%</div>
+              <div class="text-gray-400 text-sm">Avg. ROI</div>
+            </div>
+          </div>
+          <a href="#contact" class="btn-gold px-8 py-4 rounded-full text-base font-bold inline-flex items-center gap-2 reveal-hidden" style="transition-delay:0.5s;">
+            Explore Plots <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        <!-- Right: 3D Plot SVG -->
+        <div class="order-1 lg:order-2 reveal-hidden from-right">
+          <div class="building-3d">
+            <svg viewBox="0 0 500 400" class="w-full max-w-lg mx-auto prop-svg-shadow anim-float-alt">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a0a2a"/><stop offset="100%" stop-color="#141435"/></linearGradient>
+                <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d3a1a"/><stop offset="100%" stop-color="#0a2a15"/></linearGradient>
+                <linearGradient id="plotBorder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d4af37" stop-opacity="0.6"/><stop offset="100%" stop-color="#d4af37" stop-opacity="0.2"/></linearGradient>
+                <linearGradient id="fenceGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4af37"/><stop offset="100%" stop-color="#b8962e"/></linearGradient>
+              </defs>
+              <!-- Sky -->
+              <rect width="500" height="400" rx="12" fill="url(#skyGrad)"/>
+              <!-- Stars -->
+              <circle cx="80" cy="40" r="1.5" fill="#fff" opacity="0.5"/>
+              <circle cx="200" cy="60" r="1" fill="#fff" opacity="0.4"/>
+              <circle cx="350" cy="30" r="1.5" fill="#fff" opacity="0.6"/>
+              <circle cx="420" cy="70" r="1" fill="#fff" opacity="0.3"/>
+              <circle cx="150" cy="80" r="1" fill="#fff" opacity="0.5"/>
+              <!-- Moon -->
+              <circle cx="420" cy="50" r="20" fill="#f5d680" opacity="0.15"/>
+              <circle cx="420" cy="50" r="12" fill="#f5d680" opacity="0.25"/>
+              <!-- Ground -->
+              <ellipse cx="250" cy="350" rx="230" ry="50" fill="#0d2a15" opacity="0.5"/>
+              <!-- Main plot area -->
+              <rect x="100" y="200" width="300" height="150" rx="4" fill="url(#grassGrad)" stroke="url(#plotBorder)" stroke-width="2" stroke-dasharray="8 4"/>
+              <!-- Corner markers -->
+              <circle cx="100" cy="200" r="5" fill="#d4af37" opacity="0.8"/>
+              <circle cx="400" cy="200" r="5" fill="#d4af37" opacity="0.8"/>
+              <circle cx="100" cy="350" r="5" fill="#d4af37" opacity="0.8"/>
+              <circle cx="400" cy="350" r="5" fill="#d4af37" opacity="0.8"/>
+              <!-- Trees on plot -->
+              <circle cx="160" cy="250" r="18" fill="#0d4a20" opacity="0.7"/>
+              <rect x="158" y="250" width="4" height="25" fill="#3a2a1a"/>
+              <circle cx="340" cy="270" r="14" fill="#0d4a20" opacity="0.6"/>
+              <rect x="338" y="270" width="4" height="20" fill="#3a2a1a"/>
+              <circle cx="280" cy="300" r="12" fill="#0d4a20" opacity="0.5"/>
+              <rect x="278" y="300" width="4" height="18" fill="#3a2a1a"/>
+              <!-- Road -->
+              <rect x="80" y="150" width="340" height="30" rx="4" fill="#1a1a3e" stroke="#d4af37" stroke-opacity="0.1"/>
+              <line x1="100" y1="165" x2="140" y2="165" stroke="#d4af37" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="10 10"/>
+              <line x1="160" y1="165" x2="200" y2="165" stroke="#d4af37" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="10 10"/>
+              <line x1="220" y1="165" x2="260" y2="165" stroke="#d4af37" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="10 10"/>
+              <line x1="280" y1="165" x2="320" y2="165" stroke="#d4af37" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="10 10"/>
+              <line x1="340" y1="165" x2="380" y2="165" stroke="#d4af37" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="10 10"/>
+              <!-- Label -->
+              <text x="250" y="125" text-anchor="middle" fill="#d4af37" font-family="Playfair Display, serif" font-size="16" font-weight="bold" opacity="0.7">PRIME PLOT — 1.5 ACRES</text>
+              <!-- Distance buildings (background) -->
+              <rect x="50" y="90" width="25" height="60" rx="2" fill="#14143a" stroke="#d4af37" stroke-opacity="0.05"/>
+              <rect x="430" y="100" width="30" height="50" rx="2" fill="#14143a" stroke="#d4af37" stroke-opacity="0.05"/>
+              <rect x="460" y="110" width="20" height="40" rx="2" fill="#14143a" stroke="#d4af37" stroke-opacity="0.05"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
+  <section id="testimonials" class="py-24 md:py-32 relative section-glow">
+    <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-[#d4af37]/[0.02] rounded-full blur-[120px]"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 mb-4 reveal-hidden">
+          <div class="w-8 h-px bg-[#d4af37]"></div>
+          <span class="text-[#d4af37] text-sm font-semibold tracking-widest uppercase">Testimonials</span>
+          <div class="w-8 h-px bg-[#d4af37]"></div>
+        </div>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 reveal-hidden">
+          What Our <span class="gold-text">Clients Say</span>
+        </h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto reveal-hidden">Real stories from real clients who trusted us with their biggest investment.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-glass rounded-2xl p-8 relative reveal-hidden from-left" style="transition-delay:0s;">
+          <div class="absolute -top-3 left-8 text-6xl text-[#d4af37] opacity-10 font-display">"</div>
+          <div class="flex gap-1 mb-4">
+            <i class="fas fa-star star-gold text-sm"></i>
+            <i class="fas fa-star star-gold text-sm"></i>
+            <i class="fas fa-star star-gold text-sm"></i>
+            <i class="fas fa-star star-gold text-sm"></i>
+            <i class="fas fa-star star-gold text-sm"></i>
+          </div>
+          <p class="text-gray-300 text-sm leading-relaxed mb-6">"Prestige Realty made buying our first home an absolute breeze. Their team was professional, patient, and went above and beyond to find us the perfect property. Highly recommended!"</p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#d4af37] to-[#b8962e] flex items-center justify-center text-[#0a0a1a] font-bold text-sm">JD</div>
+            <div>
+              <div class="text-white font-semibold text-sm">James & David</div>
+              <div class="text-gray-500 text-xs">First-time Buyers</div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 2 -->
+        <div class="testimonial-glass rounded-2xl p-8 relative reveal-hidden from-bottom" style="transition-delay:0.15s;">
+          <div class="absolute -top-3 left-8 text-6xl text-[#d4af37] opacity-10 font-display">"</div>
+          <div class="flex gap-1 mb-4">
+            <i class="fas fa-star star-gold text-sm"></i>
+            <i class="fas fa-star star-gold text-sm"></i>
+            <i class="fas fa-star star-gold text-sm"></i>
+            <i class="fas fa-star star-gold text-sm"></i>
+            <i class="fas fa-star star-gold text-sm"></i>
+          </div>
+          <p class="text-gray-300 text-sm leading-relaxed mb-6">"The level of service and market knowledge is unmatched. They helped me sell my property 20% above the asking price within two weeks. Absolutely phenomenal experience from start to finish!"</p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#d4af37] to-[#b8962e] flex items-center justify-center text-[#0a0a1a] font-bold text-sm">SM</div>
+            <div>
+              <div class="text-white font-semibold text-sm">Sarah Mitchell</div>
+              <div class="text-gray-500 text-xs">Property Seller</div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 3 -->
+        <div class="testimonial-glass rounded-2xl p-8 relative reveal-hidden from-right" style="transition-delay:0.3s;">
+          <div class="absolute -top-3 left-8 text-6xl text-[#d4af37] opacity-10 font-display">"</div>
+          <div class="flex gap-1 mb-4">
+            <i class="fas fa-star star-gold text-sm"></i>
+            <i class="fas fa-star star-gold text-sm"></i>
+            <i class="fas fa-star star-gold text-sm"></i>
+            <i class="fas fa-star star-gold text-sm"></i>
+            <i class="fas fa-star-half-stroke star-gold text-sm"></i>
+          </div>
+          <p class="text-gray-300 text-sm leading-relaxed mb-6">"As a commercial investor, I needed an agency that understood the market deeply. Prestige Realty's investment team helped me build a portfolio that has consistently delivered strong returns."</p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#d4af37] to-[#b8962e] flex items-center justify-center text-[#0a0a1a] font-bold text-sm">RK</div>
+            <div>
+              <div class="text-white font-semibold text-sm">Robert Kim</div>
+              <div class="text-gray-500 text-xs">Commercial Investor</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CTA / CONTACT ═══════════════════ -->
+  <section id="contact" class="py-24 md:py-32 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050510] via-[#0a0a20] to-[#050510]"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#d4af37]/[0.03] rounded-full blur-[150px]"></div>
+    <div class="max-w-4xl mx-auto px-6 relative z-10">
+      <div class="glass-strong rounded-3xl p-8 md:p-14 shadow-premium text-center">
+        <div class="inline-flex items-center gap-2 mb-4 reveal-hidden">
+          <div class="w-8 h-px bg-[#d4af37]"></div>
+          <span class="text-[#d4af37] text-sm font-semibold tracking-widest uppercase">Get Started</span>
+          <div class="w-8 h-px bg-[#d4af37]"></div>
+        </div>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 reveal-hidden">
+          Get Your <span class="gold-text">Free Quote</span>
+        </h2>
+        <p class="text-gray-400 text-lg mb-10 max-w-xl mx-auto reveal-hidden">Fill in the details below and our expert agents will get back to you within 24 hours with a personalized consultation.</p>
+        <form id="quoteForm" class="grid md:grid-cols-2 gap-4 max-w-2xl mx-auto reveal-hidden">
+          <input type="text" placeholder="Full Name" required class="bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#d4af37]/50 focus:bg-white/[0.07] transition-all duration-300 text-sm">
+          <input type="email" placeholder="Email Address" required class="bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#d4af37]/50 focus:bg-white/[0.07] transition-all duration-300 text-sm">
+          <input type="tel" placeholder="Phone Number" class="bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#d4af37]/50 focus:bg-white/[0.07] transition-all duration-300 text-sm">
+          <select class="bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-gray-500 focus:outline-none focus:border-[#d4af37]/50 focus:bg-white/[0.07] transition-all duration-300 text-sm appearance-none cursor-pointer">
+            <option value="" disabled selected>I'm interested in...</option>
+            <option value="buying">Buying a Property</option>
+            <option value="selling">Selling a Property</option>
+            <option value="renting">Renting a Property</option>
+            <option value="investing">Investment Advice</option>
+            <option value="plot">Buying a Plot</option>
+          </select>
+          <button type="submit" class="btn-gold md:col-span-2 px-8 py-4 rounded-xl text-base font-bold flex items-center justify-center gap-2">
+            <span id="btnText">Request Free Consultation</span>
+            <i class="fas fa-arrow-right" id="btnIcon"></i>
+            <i class="fas fa-check hidden" id="btnCheck"></i>
+          </button>
+        </form>
+        <p id="formSuccess" class="text-green-400 mt-4 text-sm font-medium hidden reveal-hidden">
+          <i class="fas fa-check-circle mr-1"></i> Thank you! We'll be in touch within 24 hours.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="border-t border-white/5 pt-16 pb-8 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#d4af37] to-[#b8962e] flex items-center justify-center shadow-gold">
+              <i class="fas fa-building text-[#0a0a1a] text-lg"></i>
+            </div>
+            <span class="font-display text-xl font-bold text-white">Prestige<span class="gold-text"> Realty</span></span>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed mb-5">Redefining luxury real estate with 15+ years of excellence. Your dream property is just one call away.</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 glass rounded-lg flex items-center justify-center text-gray-400 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all duration-300"><i class="fab fa-facebook-f text-sm"></i></a>
+            <a href="#" class="w-10 h-10 glass rounded-lg flex items-center justify-center text-gray-400 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all duration-300"><i class="fab fa-instagram text-sm"></i></a>
+            <a href="#" class="w-10 h-10 glass rounded-lg flex items-center justify-center text-gray-400 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all duration-300"><i class="fab fa-twitter text-sm"></i></a>
+            <a href="#" class="w-10 h-10 glass rounded-lg flex items-center justify-center text-gray-400 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all duration-300"><i class="fab fa-linkedin-in text-sm"></i></a>
+          </div>
+        </div>
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#about" class="text-gray-500 hover:text-[#d4af37] transition-colors text-sm">About Us</a></li>
+            <li><a href="#services" class="text-gray-500 hover:text-[#d4af37] transition-colors text-sm">Our Services</a></li>
+            <li><a href="#properties" class="text-gray-500 hover:text-[#d4af37] transition-colors text-sm">Properties</a></li>
+            <li><a href="#testimonials" class="text-gray-500 hover:text-[#d4af37] transition-colors text-sm">Testimonials</a></li>
+            <li><a href="#contact" class="text-gray-500 hover:text-[#d4af37] transition-colors text-sm">Contact Us</a></li>
+          </ul>
+        </div>
+        <!-- Services -->
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-500 hover:text-[#d4af37] transition-colors text-sm">Residential Sales</a></li>
+            <li><a href="#" class="text-gray-500 hover:text-[#d4af37] transition-colors text-sm">Commercial Leasing</a></li>
+            <li><a href="#" class="text-gray-500 hover:text-[#d4af37] transition-colors text-sm">Rental Properties</a></li>
+            <li><a href="#" class="text-gray-500 hover:text-[#d4af37] transition-colors text-sm">Property Valuation</a></li>
+            <li><a href="#" class="text-gray-500 hover:text-[#d4af37] transition-colors text-sm">Investment Advisory</a></li>
+          </ul>
+        </div>
+        <!-- Contact -->
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5">Contact Info</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <i class="fas fa-map-marker-alt text-[#d4af37] mt-1 text-sm"></i>
+              <span class="text-gray-500 text-sm">123 Prestige Avenue, Suite 500<br>Beverly Hills, CA 90210</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fas fa-phone text-[#d4af37] text-sm"></i>
+              <span class="text-gray-500 text-sm">+1 (310) 555-0199</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fas fa-envelope text-[#d4af37] text-sm"></i>
+              <span class="text-gray-500 text-sm">hello@prestigerealty.com</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fas fa-clock text-[#d4af37] text-sm"></i>
+              <span class="text-gray-500 text-sm">Mon - Sat: 9:00 AM - 7:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- Bottom bar -->
+      <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-gray-600 text-sm">&copy; 2025 Prestige Realty. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-gray-600 hover:text-[#d4af37] transition-colors text-sm">Privacy Policy</a>
+          <a href="#" class="text-gray-600 hover:text-[#d4af37] transition-colors text-sm">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════ BACK TO TOP ═══════════════════ -->
+  <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 bg-gradient-to-br from-[#d4af37] to-[#b8962e] rounded-full flex items-center justify-center text-[#0a0a1a] shadow-gold z-50 opacity-0 translate-y-4 transition-all duration-300 hover:scale-110 cursor-pointer">
+    <i class="fas fa-arrow-up font-bold"></i>
+  </button>
+
+  <!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
+  <script>
+    // ── Navbar scroll ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('nav-scrolled', window.scrollY > 60);
+    });
+
+    // ── Mobile menu ──
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenu = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+    closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    mobileLinks.forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    // ── Scroll reveal (3D Apple-style) ──
+    const revealEls = document.querySelectorAll('.reveal-hidden');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Form submit ──
+    const form = document.getElementById('quoteForm');
+    const btnText = document.getElementById('btnText');
+    const btnIcon = document.getElementById('btnIcon');
+    const btnCheck = document.getElementById('btnCheck');
+    const formSuccess = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      btnText.textContent = 'Sent!';
+      btnIcon.classList.add('hidden');
+      btnCheck.classList.remove('hidden');
+      formSuccess.classList.remove('hidden');
+      setTimeout(() => {
+        btnText.textContent = 'Request Free Consultation';
+        btnIcon.classList.remove('hidden');
+        btnCheck.classList.add('hidden');
+        formSuccess.classList.add('hidden');
+        form.reset();
+      }, 3000);
+    });
+
+    // ── Back to top ──
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 600) {
+        backToTop.style.opacity = '1';
+        backToTop.style.transform = 'translateY(0)';
+      } else {
+        backToTop.style.opacity = '0';
+        backToTop.style.transform = 'translateY(16px)';
+      }
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ── 3D Tilt on property cards ──
+    document.querySelectorAll('.property-card-3d').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.querySelector('.card-inner').style.transform =
+          `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.querySelector('.card-inner').style.transform =
+          'rotateX(0) rotateY(0) scale(1)';
+      });
+    });
+
+    // ── Parallax scroll for hero buildings ──
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const heroSection = document.querySelector('.hero-bg');
+      if (scrollY < window.innerHeight) {
+        const buildings = heroSection.querySelectorAll('.building-3d svg');
+        buildings.forEach((b, i) => {
+          const speed = i === 0 ? 0.15 : 0.25;
+          b.style.transform = `translateY(${scrollY * speed}px)`;
+        });
+      }
+    });
+  </script>
+</body>
+</html>
